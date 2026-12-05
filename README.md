@@ -59,7 +59,7 @@ Import the module and call the generator (the default configuration values are d
 4. `random`
 
 ```JavaScript
-const hipstapasCore = require('hipstapas.core')
+import * as hipstapasCore from 'hipstapas.core'
 
 const password = hipstapasCore.password() 
 // sample output: C7j|do]t!aj5r]#Od)&R+1UHC

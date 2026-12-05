@@ -1,6 +1,6 @@
-const { randomNumber, randomCharacter } = require('../helpers/random');
-const { validate, evaluateValidation } = require('../helpers/validator');
-const { generationResult, isBoolean, emptyObject } = require('../helpers/utils');
+import { randomNumber, randomCharacter } from '../helpers/random.js';
+import { validate, evaluateValidation } from '../helpers/validator.js';
+import { generationResult, isBoolean, emptyObject } from '../helpers/utils.js';
 
 /**
  * Validates and calculates the upper and the lower bound for the generator function 
@@ -199,4 +199,4 @@ function validateAndGeneratePassphrases(options = emptyObject()) {
   return generationResult(validateResults, results);
 }
 
-module.exports = { validateAndGeneratePassphrases }
+export { validateAndGeneratePassphrases }

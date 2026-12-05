@@ -22,4 +22,4 @@ function emptyObject() {
         return {}; 
 }    
 
-module.exports = { generationResult, isString, isBoolean, isEmptyObject, emptyObject };
+export { generationResult, isString, isBoolean, isEmptyObject, emptyObject };

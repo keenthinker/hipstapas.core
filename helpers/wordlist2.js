@@ -1299,4 +1299,4 @@ wordlist2Map.set('6664', 'zombie');
 wordlist2Map.set('6665', 'zookeeper');
 wordlist2Map.set('6666', 'zucchini');
 
-module.exports = { wordlist2Map };
+export { wordlist2Map };

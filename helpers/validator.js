@@ -45,4 +45,4 @@ function validate(value, validationRules, defaultValue) {
   return validateResultObject(validationOk, value, errorMessage);
 }
 
-module.exports = { validate, validateResultObject, evaluateValidation };
+export { validate, validateResultObject, evaluateValidation };

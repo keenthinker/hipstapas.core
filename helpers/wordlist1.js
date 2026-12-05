@@ -1299,4 +1299,4 @@ wordlist1Map.set('6664', 'zippy');
 wordlist1Map.set('6665', 'zone');
 wordlist1Map.set('6666', 'zoom');
 
-module.exports = { wordlist1Map };
+export { wordlist1Map };

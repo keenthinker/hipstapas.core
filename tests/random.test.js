@@ -1,20 +1,22 @@
-const { random } = require('../index')
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import { random } from '../index.js'
 
 describe('random generation', () => {
     describe('no object options', () => {
         const randomWithDefaultOptions = random()
         test('property success is true', () => {
-            expect(randomWithDefaultOptions.success).toBe(true)
+            assert.equal(randomWithDefaultOptions.success, true)
         })
         test('result is of type array', () => {
-            expect(Array.isArray(randomWithDefaultOptions.result)).toBe(true)
+            assert.ok(Array.isArray(randomWithDefaultOptions.result))
         })
         test('result is of type int', () => {
-            expect(Number.isInteger(randomWithDefaultOptions.result[0])).toBe(true)
+            assert.ok(Number.isInteger(randomWithDefaultOptions.result[0]))
         })
         test('result is within default range', () => {
-            expect(randomWithDefaultOptions.result[0]).toBeGreaterThanOrEqual(1)
-            expect(randomWithDefaultOptions.result[0]).toBeLessThanOrEqual(1048576)
+            assert.ok(randomWithDefaultOptions.result[0] >= 1)
+            assert.ok(randomWithDefaultOptions.result[0] <= 1048576)
         })
     })
 })

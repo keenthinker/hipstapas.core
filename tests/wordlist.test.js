@@ -1,20 +1,22 @@
-const utils = require('../helpers/utils')
-const { wordlist } = require('../index')
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import { isString } from '../helpers/utils.js'
+import { wordlist } from '../index.js'
 
 describe('wordlist generation', () => {
     describe('no object options', () => {
         const wordlistWithDefaultOptions = wordlist()
         test('property success is true', () => {
-            expect(wordlistWithDefaultOptions.success).toBe(true)
+            assert.equal(wordlistWithDefaultOptions.success, true)
         })
         test('result is of type array', () => {
-            expect(Array.isArray(wordlistWithDefaultOptions.result)).toBe(true)
+            assert.ok(Array.isArray(wordlistWithDefaultOptions.result))
         })
         test('result is of type string', () => {
-            expect(utils.isString(wordlistWithDefaultOptions.result[0])).toBe(true)
+            assert.ok(isString(wordlistWithDefaultOptions.result[0]))
         })
         test('result is containing 6 words', () => {
-            expect(wordlistWithDefaultOptions.result[0].split(' ').length).toBe(6)
+            assert.equal(wordlistWithDefaultOptions.result[0].split(' ').length, 6)
         })
     })
 })

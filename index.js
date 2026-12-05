@@ -1,7 +1,7 @@
-const { validateAndGeneratePassphrases } = require('./modules/password')
-const { validateAndGenerateUuids } = require('./modules/uuid')
-const { validateAndGenerateWordlists } = require('./modules/wordlist')
-const { validateAndGenerateRandomNumbers } = require('./modules/random')
+import { validateAndGeneratePassphrases } from './modules/password.js'
+import { validateAndGenerateUuids } from './modules/uuid.js'
+import { validateAndGenerateWordlists } from './modules/wordlist.js'
+import { validateAndGenerateRandomNumbers } from './modules/random.js'
 
 function password(options) {
     return validateAndGeneratePassphrases(options);
@@ -19,4 +19,4 @@ function random(options) {
     return validateAndGenerateRandomNumbers(options)
 }
 
-module.exports = { password, uuid, wordlist, random }
+export { password, uuid, wordlist, random }

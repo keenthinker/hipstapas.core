@@ -1,21 +1,23 @@
-const utils = require('../helpers/utils')
-const { password } = require('../index')
+import assert from 'node:assert/strict'
+import { describe, test } from 'node:test'
+import { isString } from '../helpers/utils.js'
+import { password } from '../index.js'
 
 describe('password generation', () => {
     describe('no object options', () => {
         const passwordWithDefaultOptions = password()
         test('property success is true', () => {
-            expect(passwordWithDefaultOptions.success).toBe(true)
+            assert.equal(passwordWithDefaultOptions.success, true)
         })
         test('result is of type array', () => {
-            expect(Array.isArray(passwordWithDefaultOptions.result)).toBe(true)
+            assert.ok(Array.isArray(passwordWithDefaultOptions.result))
         })
         test('result is of type string', () => {
-            expect(utils.isString(passwordWithDefaultOptions.result[0])).toBe(true)
+            assert.ok(isString(passwordWithDefaultOptions.result[0]))
         })
         test('result length is within default range', () => {
-            expect(passwordWithDefaultOptions.result[0].length).toBeGreaterThanOrEqual(16)
-            expect(passwordWithDefaultOptions.result[0].length).toBeLessThanOrEqual(32)
+            assert.ok(passwordWithDefaultOptions.result[0].length >= 16)
+            assert.ok(passwordWithDefaultOptions.result[0].length <= 32)
         })
     })
 })

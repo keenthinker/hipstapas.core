@@ -7780,4 +7780,4 @@ wordlistLargeMap.set('66664', 'zoologist');
 wordlistLargeMap.set('66665', 'zoology');
 wordlistLargeMap.set('66666', 'zoom');
 
-module.exports = { wordlistLargeMap };
+export { wordlistLargeMap };
