@@ -104,6 +104,22 @@ function validateAndGenerateRandomNumbers(options = emptyObject()) {
         validateResults = validateResultObject(false, null, "No duplicates is not possible, when max < results count")
     }
 
+    if (validateMin.value > validateMax.value) {
+        validateResults = validateResultObject(false, null, `The value of the query parameter 'min' (${validateMin.value}) must be less than or equal to the value of the query parameter 'max' (${validateMax.value}). Example: https://hipstapas.dev/api/random?min=1&max=10`);
+    }
+
+    /*
+     Prevent infinite loop that can occur when the following conditions are met:
+     noDuplicates = true
+     min = m
+     max = n
+     resultsCount > ((max - min) + 1) 
+    */
+    if (validateNoDuplicates.value && (validateResultsCount.value > ((validateMax.value - validateMin.value) + 1))) {
+        const available = (validateMax.value - validateMin.value) + 1;
+        validateResults = validateResultObject(false, null, `Cannot generate ${validateResultsCount.value} unique numbers between ${validateMin.value} and ${validateMax.value} (inclusive). This range contains only ${available} distinct numbers. Request fewer numbers, widen the range, or allow duplicates.`);
+    }
+
     if (validateResults.success) {    
         results = generateRandomNumbers(validateMin.value, validateMax.value, validateNoDuplicates.value, validateSort.value, validateResultsCount.value);
     }
