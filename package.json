@@ -1,6 +1,6 @@
 {
   "name": "hipstapas.core",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Easy and unobtrusive generation of secure strings, uuids, passphrases (using EFF wordlists) and random numbers.",
   "main": "index.js",
   "type": "module",
