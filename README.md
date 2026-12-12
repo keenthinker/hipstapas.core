@@ -15,6 +15,7 @@ This package is the core behind [hipstapas.dev](https://hipstapas.dev) - the Hip
 - [Installation](#installation)
 - [Features](#features)
 - [Quick Start](#quick-start)
+- [MCP Companion](#mcp-companion)
 - [Basic concepts](#basic-concepts)
   - [Input](#input)
   - [Validation](#validation)
@@ -73,6 +74,26 @@ const wordlist =  hipstapasCore.wordlist()
 const random = hipstapasCore.random()
 // sample output: 618554
 ```
+
+# MCP Companion
+
+[hipstapas.mcp](https://www.npmjs.com/package/hipstapas.mcp) is a Model Context Protocol (MCP) server that brings this library's generators to AI assistants and editors. It generates passwords, UUID v4 values, EFF passphrases, and cryptographically secure random integers locally without calling the hosted hipstapas.dev API. The client connects to the server over `stdio`.
+
+You'll need Node.js 22 or newer, npm (which includes `npx`), and a client that supports local MCP servers. In VS Code, use the following configuration in your workspace's `.vscode/mcp.json`, or add `hipstapas` to the existing `servers` object. The client fetches the package as needed; no global installation is required.
+
+```json
+{
+  "servers": {
+    "hipstapas": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["--yes", "--package=hipstapas.mcp", "hipstapas-mcp"]
+    }
+  }
+}
+```
+
+See the [MCP companion on GitHub](https://github.com/keenthinker/hipstapas.mcp#quick-start) for Claude Desktop and Cursor setup. Generated values may still appear in your client's chat history or model context. For credentials that need to stay out of chat, use `hipstapas.core` directly.
 
 # Basic concepts
 
